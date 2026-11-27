@@ -24,6 +24,7 @@ Any ERC-20 or BEP-20 token can be imported by contract address. `symbol()` and `
 are read from the token contract itself, so the address is the identity, not the ticker.
 
 ## Chains and contracts
+
 | Chain | ID | V2 router | V2 factory |
 |---|---|---|---|
 | Ethereum | 1 | `0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D` | `0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f` |
@@ -44,39 +45,35 @@ explorer: bytecode is present and the router's `factory()` call returns the fact
 
 - **Platform fee 0%** on every swap. The quote is requested with no integrator fee parameter,
   so no fee can be added anywhere in the route.
-  - **What a user still pays:** network gas, plus any pool or bridge protocol fee, both itemised
-    in the quote before signing.
-    - **Revenue:** one sponsored featured-token placement, billed flat — $99 per week, $299 for
-      four weeks. No commission on volume and no paid ranking of routes.
+- **What a user still pays:** network gas, plus any pool or bridge protocol fee, both itemised
+  in the quote before signing.
+- **Revenue:** one sponsored featured-token placement, billed flat — $99 per week, $299 for
+  four weeks. No commission on volume and no paid ranking of routes.
 
-      ## What 0FEE cannot do
+## What 0FEE cannot do
 
-      No private key or seed phrase is ever requested or transmitted. There is no application
-      server, no user database, no deposit address and no pooled balance. So the interface cannot
-      start a transaction, hold or move a token, block, reverse or modify a swap, recover a key, or
-      withdraw from a wallet. An approval covers the exact swap amount, never an unlimited
-      allowance, and the spender is always the third-party router or the LI.FI diamond.
+No private key or seed phrase is ever requested or transmitted. There is no application
+server, no user database, no deposit address and no pooled balance. So the interface cannot
+start a transaction, hold or move a token, block, reverse or modify a swap, recover a key, or
+withdraw from a wallet. An approval covers the exact swap amount, never an unlimited
+allowance, and the spender is always the third-party router or the LI.FI diamond.
 
-      ## Audit status
+## Audit status
 
-      No independent third-party audit has been commissioned. That is stated plainly rather than
-      implied, and no certificate is claimed. What can be checked instead: the security page lists
-      every network request the page makes and every contract address it can ask a wallet to call.
+No independent third-party audit has been commissioned. That is stated plainly rather than
+implied, and no certificate is claimed. What can be checked instead: the security page lists
+every network request the page makes and every contract address it can ask a wallet to call.
 
-      ## Network requests
+## Network requests
 
-      | Purpose | Destination |
-      |---|---|
-      | Quotes and routes | LI.FI API (li.quest) |
-      | Balances and token details | public RPC nodes for the six chains |
-      | Signing | the user's own wallet, extension or WalletConnect |
-      | Page delivery | Cloudflare, with cookieless aggregate analytics |
+| Purpose | Destination |
+|---|---|
+| Quotes and routes | LI.FI API (li.quest) |
+| Balances and token details | public RPC nodes for the six chains |
+| Signing | the user's own wallet, extension or WalletConnect |
+| Page delivery | Cloudflare, with cookieless aggregate analytics |
 
-      ## Corrections
+## Corrections
 
-      If anything here disagrees with the live site or with what a transaction actually does, write
-      to contact@0feeswap.com. The site's behaviour wins, and this repository will be corrected.
-
-
-
-
+If anything here disagrees with the live site or with what a transaction actually does, write
+to contact@0feeswap.com. The site's behaviour wins, and this repository will be corrected.
