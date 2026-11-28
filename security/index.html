@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Trust &amp; Security — 0FEE | Non-Custodial Swap Interface, Contracts You Can Verify</title>
+<meta name="description" content="How the 0FEE interface works: no private keys held, no backend wallet, direct signing in your own wallet, the exact third-party router and aggregator contracts it calls (with addresses you can check on chain), how token approvals work, and an honest audit status." />
+<link rel="canonical" href="https://0feeswap.com/security/" />
+<link rel="alternate" hreflang="en" href="https://0feeswap.com/security/" />
+<link rel="alternate" hreflang="x-default" href="https://0feeswap.com/" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#070a12" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="0FEE" />
+<meta property="og:title" content="0FEE — Trust &amp; Security" />
+<meta property="og:description" content="Non-custodial by architecture: no keys held, no backend wallet, every swap signed in your own wallet. The contracts the interface calls, published with addresses verified on chain." />
+<meta property="og:url" content="https://0feeswap.com/security/" />
+<meta property="og:image" content="https://0feeswap.com/assets/og.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="0FEE — Trust &amp; Security" />
+<meta name="twitter:description" content="No keys held, no backend wallet, contracts verifiable on chain, and an audit status stated plainly." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300e08a'/%3E%3Ctext x='32' y='44' font-family='system-ui,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23071018'%3E0%3C/text%3E%3C/svg%3E" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<meta name="application-name" content="0FEE" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
+<meta name="apple-mobile-web-app-title" content="0FEE" />
+<link rel="apple-touch-icon" href="/assets/logo.png" sizes="512x512" />
+<link rel="apple-touch-icon" href="/assets/icon-180.png" sizes="180x180" />
+<link rel="stylesheet" href="../assets/app.css" />
+<link rel="stylesheet" href="../assets/lang.css" />
+<link rel="stylesheet" href="../assets/legal.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://0feeswap.com/security/#page",
+      "url": "https://0feeswap.com/security/",
+      "name": "0FEE — Trust & Security",
+      "description": "The architecture, data flow, third-party contracts, token-approval model and audit status of the 0FEE non-custodial swap interface.",
+      "inLanguage": "en",
+      "isPartOf": { "@type": "WebSite", "@id": "https://0feeswap.com/#site", "name": "0FEE", "url": "https://0feeswap.com/" },
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-28",
+      "publisher": { "@type": "Organization", "@id": "https://0feeswap.com/#org", "name": "0FEE", "legalName": "0FEE Labs LLC", "url": "https://0feeswap.com/", "email": "contact@0feeswap.com", "foundingDate": "2026-11-27", "identifier": { "@type": "PropertyValue", "propertyID": "Wyoming Filing ID", "value": "2026-002145981" }, "address": { "@type": "PostalAddress", "streetAddress": "30 N Gould St Ste N", "addressLocality": "Sheridan", "addressRegion": "WY", "postalCode": "82801", "addressCountry": "US" }, "sameAs": [ "https://x.com/0feeswap_com", "https://github.com/0feelabs/0feeswap-docs", "https://github.com/0feelabs", "https://t.me/zerofeeswap" ] }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "0FEE", "item": "https://0feeswap.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Trust & Security", "item": "https://0feeswap.com/security/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="lr-bar">
+  <div class="wrap lr-bar-in">
+    <span><b>Ad-supported</b> · Platform fee 0% · Non-custodial</span>
+    <span class="lr-sep">•</span>
+    <a href="/#swap">Open the swap interface →</a>
+  </div>
+</div>
+
+<header class="lr-head">
+  <div class="wrap lr-head-in">
+    <a class="brand" href="/" aria-label="0FEE home">
+      <span class="brand-mark">0</span>
+      <span class="brand-word">FEE</span>
+      <span class="brand-sub">DEX</span>
+    </a>
+    <nav class="lr-nav">
+      <a href="/#swap">Swap</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/security/" aria-current="page">Security</a>
+      <a href="/privacy/">Privacy</a>
+      <a href="/advertise/">Advertise</a>
+      <a href="/terms/">Terms</a>
+        <a href="/about/">About</a>
+    </nav>
+    <div class="lr-langs" aria-label="Language versions">
+      <a class="lr-lang is-on" href="/security/" hreflang="en" lang="en" aria-current="page"><span class="lg-full">English</span><span class="lg-short">EN</span></a>
+      <a class="lr-lang" href="/ja/" hreflang="ja" lang="ja"><span class="lg-full">日本語</span><span class="lg-short">JA</span></a>
+      <a class="lr-lang" href="/zh/" hreflang="zh-Hans" lang="zh-Hans"><span class="lg-full">中文</span><span class="lg-short">中文</span></a>
+      <a class="lr-lang" href="/es/" hreflang="es" lang="es"><span class="lg-full">Español</span><span class="lg-short">ES</span></a>
+      <a class="lr-lang" href="/ar/" hreflang="ar" lang="ar"><span class="lg-full">العربية</span><span class="lg-short">AR</span></a>
+      <a class="lr-lang" href="/id/" hreflang="id" lang="id"><span class="lg-full">Indonesia</span><span class="lg-short">ID</span></a>
+      <a class="lr-lang" href="/vi/" hreflang="vi" lang="vi"><span class="lg-full">Tiếng Việt</span><span class="lg-short">VI</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap trm-hero">
+    <p class="lr-kicker">Trust center</p>
+    <h1 class="lr-h1">Trust &amp; Security</h1>
+    <p class="lr-lede">
+      0FEE is a static web interface. It has no backend wallet, holds no keys and cannot move a token. This page
+      describes exactly what runs when you use it, which third-party contracts it asks your wallet to call — with
+      addresses you can check on chain yourself — how approvals work, and what has and has not been audited.
+    </p>
+    <div class="trm-meta">
+      <span><b>Effective</b> 27 November 2026</span>
+      <span><b>Version</b> 1.0</span>
+      <span><b>Applies to</b> 0feeswap.com and all its language pages</span>
+      <span><b>Security contact</b> <a href="mailto:contact@0feeswap.com">contact@0feeswap.com</a></span>
+    </div>
+
+    <div class="trm-glance">
+      <div class="is-free"><small>Custody</small><b>None</b><span>No keys, no balances, no accounts.</span></div>
+      <div><small>Contracts we deploy</small><b>0</b><span>Every call goes to a third party.</span></div>
+      <div><small>Approval we request</small><b>Exact</b><span>The swap amount, never unlimited.</span></div>
+      <div><small>External audit</small><b>Not yet</b><span>Stated plainly, not implied.</span></div>
+    </div>
+  </section>
+
+  <div class="wrap trm-layout">
+
+    <nav class="trm-toc" aria-label="Contents">
+      <p>Contents</p>
+      <ol>
+        <li><a href="#architecture"><span class="n">1</span><span>Non-custodial architecture</span></a></li>
+        <li><a href="#runtime"><span class="n">2</span><span>What runs in your browser</span></a></li>
+        <li><a href="#contracts"><span class="n">3</span><span>Contracts the interface calls</span></a></li>
+        <li><a href="#approvals"><span class="n">4</span><span>Token approvals and permissions</span></a></li>
+        <li><a href="#audit"><span class="n">5</span><span>Audit status and our claims</span></a></li>
+        <li><a href="#hardening"><span class="n">6</span><span>Hardening of the site</span></a></li>
+        <li><a href="#report"><span class="n">7</span><span>Reporting a vulnerability</span></a></li>
+        <li><a href="#contact"><span class="n">8</span><span>Contact</span></a></li>
+      </ol>
+    </nav>
+
+    <div class="trm-doc">
+
+      <p class="trm-intro">
+        The short version: your key stays in your wallet, the swap is signed by you, and the only contracts involved
+        are public third-party contracts whose addresses are printed on this page. Nothing below asks you to trust a
+        statement you cannot check for yourself.
+      </p>
+
+      <article class="trm-sec" id="architecture">
+        <h2><span class="trm-num">1</span>Non-custodial architecture</h2>
+        <p>
+          0FEE is <b>static HTML, CSS and JavaScript</b>. There is no application server, no user database and no
+          backend wallet. The pages are served from a content delivery network and everything the interface does
+          happens inside your browser tab.
+        </p>
+        <ul>
+          <li><b>No private keys, ever.</b> Your seed phrase and private key never leave your wallet. The interface cannot read them, request them, or transmit them anywhere.</li>
+          <li><b>No custody.</b> There is no deposit address, no balance held by 0FEE, and no pooled wallet. Tokens move between your wallet and a liquidity pool or bridge contract.</li>
+          <li><b>No account.</b> No registration, no email, no password, no identity check. The interface has nothing to log you into.</li>
+          <li><b>Direct signing.</b> The page prepares a transaction and hands it to your wallet. Your wallet shows the target address, the value and the data, and signs only if you confirm.</li>
+        </ul>
+        <p>
+          Because of that, 0FEE <b>cannot</b> start a transaction, approve one for you, block, reverse or modify one,
+          recover a lost key or a mistaken transfer, or withdraw anything from your wallet. What it can do is what a
+          page can do: display information and ask your wallet for a signature.
+        </p>
+        <div class="trm-note">
+          <b>The wallet is the last line.</b> A malicious copy of any swap site can only do damage if you sign what it
+          puts in front of you. Check the address bar reads <b>0feeswap.com</b>, read the target contract in your
+          wallet against section 3 below, and never type a seed phrase into a web page — this site will never ask for
+          one.
+        </div>
+      </article>
+
+      <article class="trm-sec" id="runtime">
+        <h2><span class="trm-num">2</span>What runs in your browser</h2>
+        <p>
+          Every network request the interface makes is listed here, because that list is the whole of its behaviour.
+          Nothing else is loaded, and the site's own content-security policy allows only these destinations.
+        </p>
+        <div class="pg-flow">
+          <div class="pg-flow-row">
+            <b>Price quote</b>
+            <div>
+              <p><em>Goes to</em> the LI.FI routing API at <code>li.quest</code>.</p>
+              <p><em>What is sent</em> the two chain IDs, the two token contract addresses, the amount, your connected
+              wallet address, your slippage setting and the integrator tag <code>0fee</code>. What comes back is a
+              route plus a prepared transaction.</p>
+              <p><em>What is not sent</em> a <code>fee</code> parameter. The integrator tag is a label, not a charge:
+              no fee percentage or fee recipient is included in the request, so the router has nothing to read as an
+              0FEE fee. The quote request code and the fee setting (<code>platformFeeBps: 0</code>) are the two
+              places this is fixed, and the fee line the card prints is read from that same setting.</p> 
+            </div>
+          </div>
+          <div class="pg-flow-row">
+            <b>Balances and token details</b>
+            <div>
+              <p><em>Goes to</em> public RPC nodes for the six supported chains.</p>
+              <p><em>What is sent</em> standard read calls — balance and allowance lookups for your address, and
+              <code>symbol()</code> / <code>decimals()</code> for a token you import. No write access, no key material.</p>
+            </div>
+          </div>
+          <div class="pg-flow-row">
+            <b>The swap itself</b>
+            <div>
+              <p><em>Goes to</em> your own wallet, through the browser extension or a WalletConnect session.</p>
+              <p><em>What is sent</em> the prepared transaction, for review and signature. The signature is produced
+              inside the wallet; the page receives only the signed transaction it then passes on for broadcast.</p>
+            </div>
+          </div>
+          <div class="pg-flow-row">
+            <b>Broadcast and receipt</b>
+            <div>
+              <p><em>Goes to</em> the network — through your wallet's own RPC or a public RPC node.</p>
+              <p><em>What is sent</em> the signed transaction, which is public by nature once it is on chain.</p>
+            </div>
+          </div>
+          <div class="pg-flow-row">
+            <b>Wallet pairing</b>
+            <div>
+              <p><em>Goes to</em> the WalletConnect / Reown relay, only when you choose the QR or mobile-wallet path.</p>
+              <p><em>What is sent</em> encrypted session messages and connection metadata. The relay cannot sign and
+              never holds a key.</p>
+            </div>
+          </div>
+          <div class="pg-flow-row">
+            <b>Page delivery</b>
+            <div>
+              <p><em>Goes to</em> Cloudflare, which serves the pages and records aggregate, cookieless analytics.</p>
+              <p><em>What is sent</em> the ordinary request metadata any web server sees. Details are in the
+              <a href="/privacy/">privacy policy</a>.</p>
+            </div>
+          </div>
+        </div>
+
+        <h3>What a swap costs, and who sets each line</h3>
+        <p>
+          The 0FEE platform fee and the costs of a swap are two different things. The platform fee is the only cost
+          0FEE controls — it is <b>0%</b>, no fee parameter is sent with any quote request, and no integrator fee can
+          therefore be attached on this side. Everything else is set and charged by a third party, on chain, and is
+          never received by 0FEE.
+        </p>
+        <table class="trm-table">
+          <tbody>
+            <tr>
+              <th>0FEE platform fee</th>
+              <td><span class="zero">0% — free, always</span> Set by 0FEE, and it is zero on every route. Printed as its own line in the quote.</td>
+            </tr>
+            <tr>
+              <th>Liquidity pool fee</th>
+              <td>Set by the pool or protocol providing liquidity; taken inside the pool, not by 0FEE.</td>
+            </tr>
+            <tr>
+              <th>Network gas fee</th>
+              <td>Set by the chain and paid to its validators; shown as the estimated network cost in the quote and again in your wallet.</td>
+            </tr>
+            <tr>
+              <th>Bridge fee (cross-chain)</th>
+              <td>Set by the third-party bridge that moves the asset between chains; itemised in the quote.</td>
+            </tr>
+            <tr>
+              <th>Router / bridge execution cost</th>
+              <td>Set by LI.FI and the exchange or bridge its route selects; passed through in the quote, never retained by 0FEE.</td>
+            </tr>
+            <tr>
+              <th>Token transfer tax</th>
+              <td>Set inside the token's own contract, if it has one; applies to any transfer of that token, including a swap.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="trm-note">
+          <b>0% is 0FEE's charge, not a free swap.</b> A swap can still cost the pool fee, the gas fee, a bridge fee
+          and a token's transfer tax. All of it is in front of you before you sign, on lines separate from the
+          <b>Platform fee 0% (Free)</b> line, and none of it is paid to 0FEE.
+        </div>
+      </article>
+
+      <article class="trm-sec" id="contracts">
+        <h2><span class="trm-num">3</span>Contracts the interface can ask your wallet to call</h2>
+        <p>
+          There are exactly two kinds of swap target. A <b>direct pool route</b> on one chain goes to that chain's
+          Uniswap V2 or PancakeSwap V2 router. An <b>aggregated or cross-chain route</b> goes to the LI.FI diamond,
+          which is where LI.FI's quote response points the transaction. Both are public third-party contracts; 0FEE
+          deploys no contract of its own.
+        </p>
+
+        <div class="pg-contracts">
+          <div class="pg-contract">
+            <div class="pg-contract-head"><b>Ethereum</b><span>chain ID 1 · Uniswap V2</span></div>
+            <div class="pg-addr"><small>Router</small><code>0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D</code><a href="https://etherscan.io/address/0x7a250d5630B4cF539739dF2C5dAcb4c659F2488D#code" target="_blank" rel="noopener noreferrer" aria-label="Router on Etherscan">↗</a></div>
+            <div class="pg-addr"><small>Factory</small><code>0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f</code><a href="https://etherscan.io/address/0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f#code" target="_blank" rel="noopener noreferrer" aria-label="Factory on Etherscan">↗</a></div>
+          </div>
+          <div class="pg-contract">
+            <div class="pg-contract-head"><b>BNB Chain</b><span>chain ID 56 · PancakeSwap V2</span></div>
+            <div class="pg-addr"><small>Router</small><code>0x10ED43C718714eb63d5aA57B78B54704E256024E</code><a href="https://bscscan.com/address/0x10ED43C718714eb63d5aA57B78B54704E256024E#code" target="_blank" rel="noopener noreferrer" aria-label="Router on BscScan">↗</a></div>
+            <div class="pg-addr"><small>Factory</small><code>0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73</code><a href="https://bscscan.com/address/0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73#code" target="_blank" rel="noopener noreferrer" aria-label="Factory on BscScan">↗</a></div>
+          </div>
+          <div class="pg-contract">
+            <div class="pg-contract-head"><b>Base</b><span>chain ID 8453 · Uniswap V2</span></div>
+            <div class="pg-addr"><small>Router</small><code>0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24</code><a href="https://basescan.org/address/0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24#code" target="_blank" rel="noopener noreferrer" aria-label="Router on BaseScan">↗</a></div>
+            <div class="pg-addr"><small>Factory</small><code>0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6</code><a href="https://basescan.org/address/0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6#code" target="_blank" rel="noopener noreferrer" aria-label="Factory on BaseScan">↗</a></div>
+          </div>
+          <div class="pg-contract">
+            <div class="pg-contract-head"><b>Arbitrum One</b><span>chain ID 42161 · Uniswap V2</span></div>
+            <div class="pg-addr"><small>Router</small><code>0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24</code><a href="https://arbiscan.io/address/0x4752ba5DBc23f44D87826276BF6Fd6b1C372aD24#code" target="_blank" rel="noopener noreferrer" aria-label="Router on Arbiscan">↗</a></div>
+            <div class="pg-addr"><small>Factory</small><code>0xf1D7CC64Fb4452F05c498126312eBE29f30Fbcf9</code><a href="https://arbiscan.io/address/0xf1D7CC64Fb4452F05c498126312eBE29f30Fbcf9#code" target="_blank" rel="noopener noreferrer" aria-label="Factory on Arbiscan">↗</a></div>
+          </div>
+          <div class="pg-contract">
+            <div class="pg-contract-head"><b>Polygon</b><span>chain ID 137 · Uniswap V2</span></div>
+            <div class="pg-addr"><small>Router</small><code>0xedf6066a2b290C185783862C7F4776A2C8077AD1</code><a href="https://polygonscan.com/address/0xedf6066a2b290C185783862C7F4776A2C8077AD1#code" target="_blank" rel="noopener noreferrer" aria-label="Router on PolygonScan">↗</a></div>
+            <div class="pg-addr"><small>Factory</small><code>0x9e5A52f57b3038F1B8EeE45F28b3C1967e22799C</code><a href="https://polygonscan.com/address/0x9e5A52f57b3038F1B8EeE45F28b3C1967e22799C#code" target="_blank" rel="noopener noreferrer" aria-label="Factory on PolygonScan">↗</a></div>
+          </div>
+          <div class="pg-contract">
+            <div class="pg-contract-head"><b>Optimism</b><span>chain ID 10 · Uniswap V2</span></div>
+            <div class="pg-addr"><small>Router</small><code>0x4A7b5Da61326A6379179b40d00F57E5bbDC962c2</code><a href="https://optimistic.etherscan.io/address/0x4A7b5Da61326A6379179b40d00F57E5bbDC962c2#code" target="_blank" rel="noopener noreferrer" aria-label="Router on Optimistic Etherscan">↗</a></div>
+            <div class="pg-addr"><small>Factory</small><code>0x0c3c1c532F1e39EdF36BE9Fe0bE1410313E074Bf</code><a href="https://optimistic.etherscan.io/address/0x0c3c1c532F1e39EdF36BE9Fe0bE1410313E074Bf#code" target="_blank" rel="noopener noreferrer" aria-label="Factory on Optimistic Etherscan">↗</a></div>
+          </div>
+        </div>
+
+        <p class="trm-table-label">Aggregated and cross-chain routes</p>
+        <div class="pg-contract">
+          <div class="pg-contract-head"><b>LI.FI diamond</b><span>same address on all six networks · transaction target and approval address for aggregated routes</span></div>
+          <div class="pg-addr"><small>Diamond</small><code>0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE</code><a href="https://etherscan.io/address/0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE#code" target="_blank" rel="noopener noreferrer" aria-label="LI.FI diamond on Etherscan">↗</a></div>
+        </div>
+
+        <h3>How this list was checked</h3>
+        <p>
+          When this page was published, each router and factory above was read directly from the chain: bytecode is
+          present at the address, and the router's <code>factory()</code> call returns the factory address shown
+          beside it. The LI.FI diamond was taken from a live quote requested with the same parameters the interface
+          uses — the response's transaction target and approval address were both
+          <code>0x1231…F4EaE</code>. You can repeat all of it in a block explorer without trusting this page.
+        </p>
+        <p>
+          Two consequences worth stating. First, the interface reads a token's <code>symbol()</code> and
+          <code>decimals()</code> from the token contract you paste in, so a look-alike contract can display a
+          familiar name — the address is the identity, not the ticker. Second, the routers and the diamond are
+          third-party contracts operated by others and may be upgraded or paused by their own operators; 0FEE
+          neither controls that nor can promise against it.
+        </p>
+        <div class="trm-note is-warn">
+          <b>Before you sign, look at the target.</b> Your wallet shows the contract your swap will call. It should be
+          one of the six routers above or the LI.FI diamond. An address outside this list — and outside a route
+          target you are deliberately confirming — is a reason to stop, not to continue.
+        </div>
+      </article>
+
+      <article class="trm-sec" id="approvals">
+        <h2><span class="trm-num">4</span>Token approvals and permissions</h2>
+        <p>
+          Swapping a token — as opposed to the chain's native gas token — uses the ERC-20 allowance model: the token
+          contract must be told that a spender may move a certain amount of it. That approval is a separate,
+          on-chain transaction, and it is the single permission worth understanding.
+        </p>
+        <ul>
+          <li><b>Approval is for the exact amount.</b> The interface requests an allowance equal to the input amount of the swap you are quoting, not an unlimited one. If your existing allowance for that spender already covers the amount, the approval step is skipped.</li>
+          <li><b>The spender is always a third party.</b> The allowance is granted to the router or to the approval address LI.FI returns for the route. 0FEE never receives an allowance and has no address that could spend your tokens.</li>
+          <li><b>You sign it in your wallet.</b> The approval request appears as its own transaction with its own gas cost. Declining it simply stops the swap.</li>
+          <li><b>Native-token swaps need no approval.</b> Swapping from BNB, ETH or POL requires only the swap transaction itself.</li>
+        </ul>
+        <h3>Reviewing and removing an approval</h3>
+        <p>
+          An allowance stays until it is changed. You can set it to zero at any time with your wallet's own approval
+          screen or any allowance manager that reads the chain directly; revoking is an ordinary transaction with a
+          gas cost, and it is the right thing to do for spenders you no longer use. If a site has ever given you an
+          unlimited approval, that allowance — not this one — is the one worth reviewing.
+        </p>
+        <div class="trm-note">
+          <b>What 0FEE can never do with a permission:</b> it cannot create one for itself, cannot see new approvals
+          as they happen, and cannot spend through one. Every allowance on your wallet belongs to a spender named in
+          your own transaction history.
+        </div>
+      </article>
+
+      <article class="trm-sec" id="audit">
+        <h2><span class="trm-num">5</span>Audit status and what we claim</h2>
+        <p>
+          <b>Independent external security audit: not yet commissioned.</b> That is the honest status, and it is
+          written here rather than left to be inferred. No auditor has reviewed 0FEE, no certificate exists, and this
+          page does not imply one.
+        </p>
+        <p>What can be verified instead, today:</p>
+        <ul>
+          <li><b>No custom contracts.</b> 0FEE deploys no smart contract — no router, no vault, no staking contract, no token. There is no 0FEE contract that could hold funds.</li>
+          <li><b>Third-party contracts are public.</b> Every address in section 3 is deployed, verified on its block explorer where the publisher has verified source, and readable by anyone.</li>
+          <li><b>A static front end.</b> The site is HTML, CSS and a few scripts served from a CDN. There is no server-side code path that handles money or accounts, so there is no server wallet to compromise.</li>
+          <li><b>The source is public.</b> Every file this site serves — the pages, the styles and the scripts that build each quote request — is published at <a href="https://github.com/0feelabs/0feeswap-docs" target="_blank" rel="noopener noreferrer">github.com/0feelabs/0feeswap-docs</a>, so what the browser runs can be read here instead of taken on trust. The repository is the same static front end that is deployed; it holds no key, secret or server component, because none exists.</li>
+          <li><b>A restrictive content-security policy.</b> The browser itself blocks connections to anything other than the endpoints listed in section 2.</li>
+        </ul>
+        <p>
+          We also do not claim things that are not true. 0FEE does not describe itself as audited, certified,
+          insured, "hack-proof" or as a licensed or registered exchange, and it is not a custodian holding client
+          assets. It is an <b>independent non-custodial web interface</b> published and operated by
+          <b>0FEE Labs LLC</b>, a Wyoming limited liability company (filing no. 2026-002145981, 30 N Gould St Ste N,
+          Sheridan, WY 82801, USA), with all notices going to the address in section 8.
+        </p>
+      </article>
+
+      <article class="trm-sec" id="hardening">
+        <h2><span class="trm-num">6</span>Hardening of the site itself</h2>
+        <p>
+          The interface is kept deliberately small, because every dependency is a way in. What is in place:
+        </p>
+        <ul>
+          <li><b>HTTPS only</b>, with plain-text requests permanently redirected (301) to the https address at the CDN edge.</li>
+          <li><b>Content-Security-Policy</b> that permits scripts only from this site and the analytics beacon, and network connections only to the RPC, routing and wallet-relay endpoints listed in section 2. An injected script from anywhere else does not run.</li>
+          <li><b>X-Frame-Options: SAMEORIGIN</b> and <code>frame-ancestors 'self'</code>, so the swap card cannot be framed inside another site's page.</li>
+          <li><b>X-Content-Type-Options: nosniff</b> and <b>Referrer-Policy: strict-origin-when-cross-origin</b>, so external links receive the origin only, never the full page address.</li>
+          <li><b>Permissions-Policy</b> that denies camera, microphone and geolocation to the page.</li>
+          <li><b>No third-party ad tags, pixels or session recorders.</b> Ad placements are plain links, not scripts.</li>
+        </ul>
+        <p>
+          The domain <b>0feeswap.com</b> is the only official address of this interface. Nobody from 0FEE will ever
+          contact you to "validate", "sync", "migrate" or "unlock" a wallet, ask for a seed phrase, or ask you to
+          install a remote-access tool. Treat any message that does as an impersonation.
+        </p>
+      </article>
+
+      <article class="trm-sec" id="report">
+        <h2><span class="trm-num">7</span>Reporting a vulnerability</h2>
+        <p>
+          If you find a security problem in this interface, write to
+          <a href="mailto:contact@0feeswap.com?subject=Security%20report">contact@0feeswap.com</a> with
+          <b>Security report</b> in the subject. A useful report includes the affected URL, what you did, what you
+          expected, what happened, and the impact you think it has.
+        </p>
+        <ul>
+          <li>Please test only this site. Do not probe third-party RPC providers, routers or wallets on our behalf.</li>
+          <li>Do not include a seed phrase, private key or wallet password. There is no circumstance in which we need one.</li>
+          <li>Give us a reasonable window to fix the issue before publishing details.</li>
+        </ul>
+        <p>
+          There is no paid bug-bounty programme at this time, and this page does not promise a reward. Reports are
+          read, acknowledged and answered — we aim to reply within five business days and to tell you what was done.
+          A finding that is already fixed is still worth reporting, because it tells us what to watch.
+        </p>
+      </article>
+
+      <article class="trm-sec" id="contact">
+        <h2><span class="trm-num">8</span>Contact</h2>
+        <p>
+          Security questions, vulnerability reports and notices about this site go to
+          <b>contact@0feeswap.com</b>. Advertising placements go to <b>ads@0feeswap.com</b>. Never send a seed phrase,
+          private key or wallet password to either address.
+        </p>
+        <div class="trm-contact">
+          <a href="mailto:contact@0feeswap.com">
+            <small>Security, legal, general</small>
+            <b>contact@0feeswap.com</b>
+            <span>Vulnerability reports and general questions.</span>
+          </a>
+          <a href="mailto:ads@0feeswap.com">
+            <small>Advertising</small>
+            <b>ads@0feeswap.com</b>
+            <span>Sponsor and featured-token placements.</span>
+          </a>
+        </div>
+        <div class="pg-cross">
+          <a href="/privacy/"><span>Next</span> Privacy Policy</a>
+          <a href="/advertise/"><span>Next</span> Advertise on 0FEE</a>
+          <a href="/terms/"><span>Read</span> Terms of Use</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+
+  <section class="wrap">
+    <div class="lr-band">
+      <div>
+        <h2>No keys. No custody. Nothing to hand over.</h2>
+        <p>Connect a wallet, check the target contract, sign it yourself. The interface charges nothing for the swap.</p>
+      </div>
+      <a class="btn btn-primary" href="/#swap">Open the swap interface</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="brand small"><span class="brand-mark">0</span><span class="brand-word">FEE</span></div>
+      <p class="footer-note">Ad-supported multi-chain DEX · 0% platform fee · Non-custodial.</p>
+      <p class="footer-entity">© 2026 <b>0FEE Labs LLC</b> · Wyoming, USA · 30 N Gould St Ste N, Sheridan, WY 82801</p>
+    </div>
+    <div class="footer-right">
+      <div class="footer-links">
+        <a href="/#swap">Swap</a>
+        <a href="/#faq">FAQ</a>
+        <a href="/security/" aria-current="page">Security</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/advertise/">Advertise</a>
+        <a href="/terms/">Terms</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/sitemap.xml">Sitemap</a>
+        <a href="mailto:contact@0feeswap.com">contact@0feeswap.com</a>
+      </div>
+      <div class="footer-social" aria-label="Official 0FEE channels">
+        <span class="footer-social-lbl">Follow</span>
+        <a href="https://x.com/0feeswap_com" target="_blank" rel="me noopener">X</a>
+        <a href="https://github.com/0feelabs" target="_blank" rel="me noopener">GitHub</a>
+        <a href="https://t.me/zerofeeswap" target="_blank" rel="me noopener">Telegram</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-langs" aria-label="Language versions">
+    <span class="lbl">Languages</span>
+    <a href="https://0feeswap.com/" hreflang="en" lang="en">English</a>
+    <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+    <a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+    <a href="/es/" hreflang="es" lang="es">Español</a>
+    <a href="/ar/" hreflang="ar" lang="ar">العربية</a>
+    <a href="/id/" hreflang="id" lang="id">Bahasa Indonesia</a>
+    <a href="/vi/" hreflang="vi" lang="vi">Tiếng Việt</a>
+  </div>
+  <div class="wrap disclaimer">
+    Swapping tokens involves market risk and smart-contract risk. Quotes are estimates from on-chain sources and
+    third-party routers; nothing here is financial advice and no audit is claimed. Always check the target contract,
+    the route, minimum received and network cost in your wallet before signing.
+  </div>
+</footer>
+
+<script src="/assets/install.js" defer></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c4f129ec068e406c8b8875542dab538b"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

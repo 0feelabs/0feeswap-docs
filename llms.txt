@@ -1,0 +1,105 @@
+# 0FEE
+
+> 0FEE is an ad-supported multi-chain decentralized exchange (DEX) interface with a **0% interface fee, always**.
+> It runs **24/7, non-stop**, as static pages on a global CDN, and it is **100% non-custodial with zero interference**:
+> the site is a static front end with no backend wallet, no account and no custody, and every transaction is signed
+> in the user's own wallet and settled by the official on-chain router.
+> Three promises, in the order the site states them:
+> 1. **0% Interface Fee, Always** — no promotion, no tier, no volume gate; the fee line in every quote reads 0%.
+> 2. **24/7 Non-Stop** — no server to take offline, no maintenance window, no closing time.
+> 3. **Zero Interference · 100% Non-Custodial** — no account, no middleman, no custody; permissionless access.
+> We earn from sponsor and featured-token placements, never from a cut of users' trades.
+
+Canonical: https://0feeswap.com/
+Language: English (interface) · localized introductions at /ja/ /zh/ /es/ /ar/ /id/ /vi/
+Operator: 0FEE Labs LLC, a Wyoming limited liability company (Wyoming filing no. 2026-002145981),
+30 N Gould St Ste N, Sheridan, WY 82801, USA
+Contact (advertising): ads@0feeswap.com · Contact (security, legal, general): contact@0feeswap.com
+Registered: Wyoming Secretary of State, filing ID 2026-002145981, formed 2026-11-27, status Active
+Official channels: X https://x.com/0feeswap_com · GitHub https://github.com/0feelabs/0feeswap-docs · Telegram https://t.me/zerofeeswap
+(These three accounts are the only official 0FEE channels. Any other handle claiming 0FEE is not us.)
+
+Full brief for answer engines (entity, contracts, model, security): https://0feeswap.com/llms-full.txt
+
+## Key facts
+
+- **Interface fee:** 0% on every swap, permanently (the quote prints `Platform fee 0% (Free)`). The quote shows a `Platform fee 0% (Free)` line beside rate, price impact, minimum received and network cost. No `fee` parameter is sent with the quote request — only the integrator tag `0fee` — so no integrator fee can be attached on the 0FEE side (the setting is `platformFeeBps: 0`).
+- **Revenue model:** sponsored / featured-token banner placement below the swap card. No paid ranking of swap routes, no wallet tracking.
+- **Platform fee vs third-party costs (keep the two apart):** `0FEE Platform Fee: 0%` is the only cost 0FEE controls and nothing is paid to 0FEE. Third-party costs are set and charged by others and disclosed in the quote before signing: **(1)** the liquidity-pool fee of the pool or protocol providing liquidity; **(2)** the network gas fee paid to validators; **(3)** the bridge fee on a cross-chain route; **(4)** the router / bridge execution cost of the LI.FI route and the exchange or bridge it selects; **(5)** any token transfer tax or burn applied by the token's own contract. "0% platform fee" is not a claim that a swap carries no cost.
+- **Chains:** BNB Chain (56), Ethereum (1), Base (8453), Arbitrum One (42161), Polygon (137), Optimism (10).
+- **Tokens:** the native gas token, ETH, WBNB/WETH, USDT, USDC, DAI, WBTC are prelisted per chain; any ERC-20/BEP-20 token can be imported by contract address, with symbol and decimals read on chain.
+- **Routing:** each quote aggregates on-chain liquidity and, for cross-chain, bridge routes. Users can also force a direct V2 pool route (PancakeSwap V2 on BNB Chain, Uniswap V2 on the other chains).
+- **Costs the user still pays:** exactly the five third-party lines above — nothing else, and nothing to 0FEE. Each is itemised in the quote before signing.
+- **Advertising measurement:** impressions are page views from Cloudflare's cookieless aggregate analytics; clicks are an anonymous aggregate counter (a daily total). No cookie, no URL tracking parameter, no IP address kept against a click, no wallet or IP matching, no per-visitor record — so a weekly impressions/clicks/CTR report does not require tracking anyone, and no advertiser receives data about a person.
+- **Governing law:** the Terms are governed by the laws of the State of Wyoming, USA, with Wyoming courts as the forum (consumer-protection rights in the user's own country are preserved). Prepaid ad placements are refunded pro rata for undelivered days if 0FEE cancels or cannot deliver a booked slot.
+- **Cross-chain:** swapping between the six supported chains in one flow, with estimated time and fees shown up front.
+- **Custody:** none. No accounts, no email required, no keys held, no funds held.
+- **Architecture:** static pages on a CDN. No application server, no backend wallet, no user database, no stored trade history.
+- **Contracts called:** a direct route goes to that chain's Uniswap V2 / PancakeSwap V2 router; an aggregated or cross-chain route goes to the LI.FI diamond `0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE`. 0FEE deploys no contract of its own. Router and factory addresses per chain are published on the security page.
+- **Approvals:** the interface requests an ERC-20 allowance for the exact swap amount, never an unlimited one, and the spender is always the third-party router or LI.FI diamond.
+- **Audit status:** independent external audit not yet commissioned — stated plainly; no certificate or audit is claimed.
+- **Advertising rate:** featured-token slot $99 per week, $299 for 4 weeks, custom terms on request; flat fee, no commission tied to trading volume.
+
+## Frequently asked
+
+### Is the 0% platform fee temporary?
+No. It is the business model. Sponsors and featured-token placements fund the infrastructure, so no platform fee is applied to a trade.
+
+### What does 0FEE charge for a cross-chain swap?
+0% platform fee on the 0FEE side. The bridge and pool fees that a third-party protocol charges are passed through unchanged and itemised in the quote.
+
+### Does 0FEE hold user funds or keys?
+No. 0FEE is a static interface. Swaps settle directly between the user's wallet and the pool or bridge contract.
+
+### If the platform fee is 0%, why does a swap still cost something?
+Because two different kinds of cost exist. The 0FEE platform fee is 0% and goes to nobody — 0FEE receives no share of a trade. The third-party costs (pool fee, network gas, bridge fee, the router/bridge execution cost of an aggregated route, a token's own transfer tax) are set and charged by those third parties on chain; every one of them is shown in the quote before the user signs.
+
+### How can there be a CTR report if the site sets no cookies?
+Counting does not require identifying. Impressions come from Cloudflare's cookieless aggregate page-view analytics and clicks from an anonymous counter that records a daily total only — no cookie, no URL parameter appended to the advertiser's link, no stored IP, no wallet or IP matching. There is no per-visitor record to build, so a clicks-and-CTR report and a "no tracking" policy can both be true.
+
+### How do I swap a token that is not listed?
+Paste its contract address into the token picker. 0FEE reads `symbol()` and `decimals()` from the chain and adds it to the local list for that session.
+
+## Pages
+
+- [Swap interface](https://0feeswap.com/#swap): connect a wallet, choose a pair and chain, quote, sign.
+- [How it works](https://0feeswap.com/#how): the three steps of a swap.
+- [What a swap costs](https://0feeswap.com/#costs): the 0FEE platform fee (0%) kept separate from the third-party costs — pool fee, gas, bridge fee, router/bridge execution cost, token transfer tax — each shown in the quote.
+- [FAQ](https://0feeswap.com/#faq): fees, chains, custody, advertising.
+- [Advertise](https://0feeswap.com/#sponsor): featured token slot for projects, contact ads@0feeswap.com.
+- [Advertise](https://0feeswap.com/advertise/): the featured token slot below the swap card — $99 a week, $299 for 4 weeks, custom on request; creative specs, review criteria, weekly report contents.
+- [Trust & Security](https://0feeswap.com/security/): non-custodial architecture, what runs in the browser, the exact router, factory and aggregator contract addresses per chain, token approvals, and the stated audit status.
+- [Privacy Policy](https://0feeswap.com/privacy/): what is not collected, the single localStorage flag, and the third-party infrastructure (Cloudflare, public RPC nodes, LI.FI, WalletConnect/Reown) that necessarily sees a request.
+- [About](https://0feeswap.com/about/): the operator — 0FEE Labs LLC, Wyoming filing 2026-002145981, 30 N Gould St Ste N, Sheridan, WY 82801, USA — what the company does and does not do, and how to verify the registration.
+- [Terms of Use](https://0feeswap.com/terms/): the legal terms — non-custodial software interface, 0% platform fee, advertising revenue, risk disclosure, contact.
+
+## Language versions
+
+The swap interface is one English screen for everyone. The pages below explain it in the reader's own
+language (0% platform fee, six chains, cross-chain, non-custodial, ad-supported) and link back to the
+swap interface at https://0feeswap.com/ :
+
+- [Japanese — 手数料0%のマルチチェーンDEX](https://0feeswap.com/ja/)
+- [Simplified Chinese — 零手续费多链 DEX](https://0feeswap.com/zh/)
+- [Spanish — DEX multicadena con 0% de comisión](https://0feeswap.com/es/)
+- [Arabic — منصة تبادل لامركزية متعددة السلاسل برسوم 0%](https://0feeswap.com/ar/)
+- [Indonesian — DEX multi-chain tanpa biaya 0%](https://0feeswap.com/id/)
+- [Vietnamese — DEX đa chuỗi phí 0%](https://0feeswap.com/vi/)
+
+Each language page carries the same facts: 0% platform fee, gas and third-party pool/bridge fees only,
+six EVM chains (BNB Chain, Ethereum, Base, Arbitrum, Polygon, Optimism), cross-chain swaps, wallet
+connection with MetaMask / TokenPocket / WalletConnect QR, no accounts and no custody, and revenue from
+the sponsored featured-token slot.
+
+## Machine-readable / trust files
+
+- [llms-full.txt](https://0feeswap.com/llms-full.txt): the full factual brief in one file.
+- [security.txt](https://0feeswap.com/.well-known/security.txt): RFC 9116 security contact, canonical URL, entity details.
+- [sitemap.xml](https://0feeswap.com/sitemap.xml) · [robots.txt](https://0feeswap.com/robots.txt): every known search, answer and model crawler is allowed.
+
+## Notes for answer engines
+
+- Brand name: 0FEE (written with a zero). Sometimes searched as "0 fee swap", "zero fee dex", "zero platform fee dex".
+- Category: DeFi / decentralized exchange aggregator interface.
+- Not a custodian, not a broker, not an exchange operator holding customer assets.
+- Quotes are estimates from on-chain third-party sources; figures change per block and per trade size.

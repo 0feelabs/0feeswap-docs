@@ -1,0 +1,33 @@
+# Security policy and contact for 0FEE — RFC 9116
+# Canonical: https://0feeswap.com/.well-known/security.txt
+Contact: mailto:contact@0feeswap.com
+Contact: https://x.com/0feeswap_com
+Expires: 2027-11-28T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://0feeswap.com/.well-known/security.txt
+Policy: https://0feeswap.com/security/
+Acknowledgments: https://0feeswap.com/security/
+Hiring: https://0feeswap.com/advertise/
+
+# Operator
+Entity: 0FEE Labs LLC
+Entity-Type: Wyoming limited liability company, United States
+Entity-Jurisdiction: US-WY
+Entity-Filing-ID: 2026-002145981
+Entity-Formed: 2026-11-27
+Entity-Address: 30 N Gould St Ste N, Sheridan, WY 82801, USA
+Entity-Website: https://0feeswap.com/
+
+# Scope and security model
+Scope: https://0feeswap.com/ and www.0feeswap.com — the static swap interface, its pages and its client scripts
+Out-of-Scope: third-party protocols, routers, bridges, RPC providers and wallets that the interface calls
+Model: non-custodial static interface — no account, no backend wallet, no user database, no custody of funds or keys
+Reporting: send a plain-text report to contact@0feeswap.com with the affected URL, a reproduction and the impact;
+we reply within five business days. Never send a seed phrase, private key or wallet password, and never test
+against a third-party protocol or another person's wallet.
+Disclosure: coordinated disclosure preferred; we will credit a reporter who asks for it.
+
+# Notes
+- No bug bounty is offered and no audit is claimed. The site states its audit status plainly.
+- This file, llms.txt and llms-full.txt are the authoritative public description of the operator and of the
+  security model: https://0feeswap.com/llms-full.txt
